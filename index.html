@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>越南语-语法-排序练习</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding-bottom: 300px;
+            background-color: #f7fbf3;
+        }
+        
+        #gameContainer {
+            min-height: calc(100vh - 150px);
+        }
+        
+        #infoBox {
+            width: 95%; 
+            max-width: 700px;
+            min-height: 100px; 
+            margin: 0 auto; 
+            border: 2px solid #72a9db; /*041b31 1f4263*/
+            background: #63a0d8; /*ecf2e4 fefefc 63a0d8 */
+            color: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: clamp(40px, 5vw, 60px);
+            font-weight: bold;
+        }
+        
+        #contactBox, #instructionBox {
+            width: 90%;
+            max-width: 700px;
+            min-height: 25px;
+            margin: 0px auto;
+            border: 2px solid #72a9db;
+            background: #63a0d8;
+            color: #ffd300;
+            padding-left: 20px;
+            display: flex;
+            align-items: center;
+            font-size: clamp(16px, 2vw, 20px);
+            font-weight: bold;
+        }
+        
+        #instructionBox {
+            color: #f7e19c;
+        }
+
+        #indicator, #indicator2 {
+            width: 90%;
+            max-width: 700px;
+            min-height: 70px;
+            margin: 15px auto;
+            padding: 15px;
+            border: 3px solid #fed16a;
+            background: #ffffe0;
+            border-radius: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: bold;
+        }
+        
+        #indicator2 {
+            background: #fffbef;
+            border: 3px solid #ccc;
+            min-height: 90px;
+            transition: all .4s;
+        }
+        
+        #indicator2.correct {
+            background: #B7D7AA !important;
+            border-color: #5ba346;
+        }
+        
+        #indicator2.wrong {
+            background: #ffcccc !important;
+            border-color: #CE6D5E;
+        }
+
+        .word-btn {
+            padding: 10px 20px;
+            background: #fff;
+            border: 2px solid #63a0d8;
+            border-radius: 12px;
+            font-size: clamp(32px, 5vw, 48px);
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 3px 6px rgba(0,0,0,.15);
+            transition: all .2s;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .word-btn.used {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        
+        .word-btn-in-answer {
+            background: #ffd700 !important;
+            animation: pop .3s;
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+
+        #optionsPool {
+            width: 95%;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        #controls {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 800px;
+            background: #f7fbf3;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+        
+        button {
+            padding: 8px 12px;
+            margin: 2px 3px;
+            cursor: pointer;
+            border: 2px solid #63a0d8;
+            background: #63a0d8;
+            color: #fffbef;
+            font-size: 28px;
+            border-radius: 5px;
+        }
+        
+        .active-mode {
+            border: 2px solid #fed16a;
+        }
+        
+        .disabled {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        #results, #score {
+            width: 95%;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 28px;
+            display: none;
+        }
+        
+        #results {
+            border: 2px solid #734A2E;
+            background: #fffbef;
+        }
+        
+        #score {
+            color: #FF6820;
+            background: #fffbef;
+            border: 2px solid #FF6820;
+        }
+                #sentenceNumber {
+                        width: 70px;
+                        height: 30px;
+                        text-align: center;
+                        font-size: 20px;
+                        border: 2px solid #63a0d8;
+                        border-radius: 5px;
+                        margin: 0 5px;
+                }
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 220px;
+            }
+            
+            button {
+                font-size: 20px;
+            }
+            
+            .word-btn {
+                font-size: 28px;
+                padding: 8px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="infoBox">习得越南语<br>语法 - 排序练习</div>
+        <div id="contactBox">讲师-阮玉煌 | Weixin：XiDeYueNanYu</div>
+        <div id="instructionBox">把词语按正确顺序排列 </div>
+
+        <div id="indicator"></div>
+        <div id="indicator2"></div>
+        <div id="optionsPool"></div>
+
+        <div id="results"></div>
+        <div id="score">0/0</div>
+    </div>
+
+    <div id="controls">
+        <div>
+            <button id="freeModeBtn" class="active-mode">自由模式</button>
+            <button id="testModeBtn">作业模式</button>
+        </div>
+        <div>
+            <button id="autoContinueBtn">自动继续</button>
+            <button id="showHideBtn">显示-隐藏</button>
+        </div>
+        <div>
+            <button id="prevBtn">◀</button>
+            <input type="text" id="sentenceNumber" inputmode="numeric">
+            <button id="nextBtn">▶</button>
+            <button id="replayBtn">再听一遍</button>
+        </div>
+    </div>
+
+    <audio id="mainAudio"></audio>
+    <audio id="correctAudio" src="Dung.mp3"></audio>
+    <audio id="wrongAudio" src="Sai.mp3"></audio>
+
+    <script>
+
+const sentences = [
+    {
+        "audioFile": "audio.mp3",
+        "start": 0.473667,
+        "end": 2.193667,
+        "correctAnswer": "【Tôi】【phải】【đi】【làm】【từ】【sáng sớm】.",
+        "translation": "我必须一大早去上班。",
+        "options": [
+            "Tôi phải đi làm từ sang sớm.",
+            "Tôi phải đi lam từ sáng sớm.",
+            "Tôi phai đi làm từ sáng sớm.",
+            "Tôi phải đi làm từ sáng sớm."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 2.853667,
+        "end": 4.733667,
+        "correctAnswer": "【Em】【phải】【học bài】【trước khi】【đi】【chơi】.",
+        "translation": "你必须先学习再去玩。",
+        "options": [
+            "Em phải học bày trước khi đi chơi.",
+            "Em phải học bài trước khỉ đi chơi.",
+            "Em phả học bài trước khi đi chơi.",
+            "Em phải học bài trước khi đi chơi."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 5.253667,
+        "end": 6.683667,
+        "correctAnswer": "【Chúng ta】【phải】【đến】【đúng giờ】.",
+        "translation": "我们必须准时到达。",
+        "options": [
+            "Chúng ta phải đén đúng giờ.",
+            "Chúng ta phải đến đúng dờ.",
+            "Chung ta phải đến đúng giờ.",
+            "Chúng ta phải đến đúng giờ."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 7.113667,
+        "end": 8.623667,
+        "correctAnswer": "【Bạn】【phải】【giữ gìn】【sức khỏe】.",
+        "translation": "你必须保持身体健康。",
+        "options": [
+            "Bạn phải giữ gìn súc khỏe.",
+            "Bạn phai giữ gìn sức khỏe.",
+            "Bạn phải giữ gìm sức khỏe.",
+            "Bạn phải giữ gìn sức khỏe."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 9.033667,
+        "end": 11.133667,
+        "correctAnswer": "【Họ】【phải】【trả tiền】【trước khi】【nhận】【hàng】.",
+        "translation": "他们必须先付款后收货。",
+        "options": [
+            "Họ phải trả tiền trước khi nhặn hàng.",
+            "Họ phải chả tiền trước khi nhận hàng.",
+            "Họ phả trả tiền trước khi nhận hàng.",
+            "Họ phải trả tiền trước khi nhận hàng."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 11.713667,
+        "end": 12.953667,
+        "correctAnswer": "【Con】【phải】【ăn】【hết】【cơm】.",
+        "translation": "孩子要把饭吃完。",
+        "options": [
+            "Con phải ăn hệt cơm.",
+            "Con phải ăn hết côm.",
+            "Con phai ăn hết cơm.",
+            "Con phải ăn hết cơm."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 13.453667,
+        "end": 15.363667,
+        "correctAnswer": "【Mọi người】【phải】【tuân】【theo】【luật】【giao thông】.",
+        "translation": "每个人都必须遵守交通规则。",
+        "options": [
+            "Mọi người phải tuân theo luạt giao thông.",
+            "Mọi người phai tuân theo luật giao thông.",
+            "Mọi người phải tuân thep luật giao thông.",
+            "Mọi người phải tuân theo luật giao thông."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 15.903667,
+        "end": 17.403667,
+        "correctAnswer": "【Anh】【ấy】【phải】【gọi điện】【báo】【trước】.",
+        "translation": "他必须提前打电话通知。",
+        "options": [
+            "Anh ấy phải gỏi điện báo trước.",
+            "Anh ấy phải gọi điện bão trước.",
+            "Anh ấy phai gọi điện báo trước.",
+            "Anh ấy phải gọi điện báo trước."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 17.973667,
+        "end": 20.253667,
+        "correctAnswer": "【Thầy giáo】【nói】【chúng tôi】【phải】【làm】【bài tập về nhà】.",
+        "translation": "老师说我们必须做家庭作业。",
+        "options": [
+            "Thầy giáo nói chúng tôi phải lam bài tập về nhà.",
+            "Thầy giáo nói chúng tôi phai làm bài tập về nhà.",
+            "Thầy giáo nói chúng tôi phải làm bày tập về nhà.",
+            "Thầy giáo nói chúng tôi phải làm bài tập về nhà."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 20.953667,
+        "end": 22.833667,
+        "correctAnswer": "【Tôi】【phải】【ngủ】【sớm】【để】【mai】【đi】【thi】.",
+        "translation": "我必须早点睡好去考试。",
+        "options": [
+            "Tôi phải ngủ sớm để mai đi thi.",
+            "Tôi phải ngũ sớm để mai đi thi.",
+            "Tôi phai ngủ sớm để mai đi thi.",
+            "Tôi phải ngủ sấm để mai đi thi."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 23.283667,
+        "end": 25.053667,
+        "correctAnswer": "【Chúng ta】【phải】【giải quyết】【việc】【này】【ngay】.",
+        "translation": "我们必须马上解决这件事。",
+        "options": [
+            "Chúng ta phải giải quyết việt này ngay.",
+            "Chúng ta phai giải quyết việc này ngay.",
+            "Chúng ta phải giải quyêt việc này ngay.",
+            "Chúng ta phải giải quyết việc này ngay."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 25.673667,
+        "end": 27.233667,
+        "correctAnswer": "【Bạn】【phải】【điền】【đầy đủ】【thông tin】.",
+        "translation": "你必须填写完整的信息。",
+        "options": [
+            "Bạn phải điền đầy đủ thon tin.",
+            "Bạn phải điền đầy đũ thông tin.",
+            "Bạn phai điền đầy đủ thông tin.",
+            "Bạn phải điền đầy đủ thông tin."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 27.923667,
+        "end": 29.503667,
+        "correctAnswer": "【Tôi】【phải】【học】【tiếng Việt】【mỗi ngày】.",
+        "translation": "我每天必须学习越南语。",
+        "options": [
+            "Tôi phải học tiếng Việt mỗi ngay.",
+            "Tôi phai học tiếng Việt mỗi ngày.",
+            "Tôi phải học tiếng Viet mỗi ngày.",
+            "Tôi phải học tiếng Việt mỗi ngày."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 30.093667,
+        "end": 31.723667,
+        "correctAnswer": "【Anh】【phải】【xin phép】【nếu】【muốn】【nghỉ】.",
+        "translation": "你想请假必须先请示。",
+        "options": [
+            "Anh phải sin phép nếu muốn nghỉ.",
+            "Anh phai xin phép nếu muốn nghỉ.",
+            "Anh phải xin phép nếu muôn nghỉ.",
+            "Anh phải xin phép nếu muốn nghỉ."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 32.243667,
+        "end": 34.403667,
+        "correctAnswer": "【Học sinh】【phải】【mặc】【đồng phục】【khi】【đến】【trường】.",
+        "translation": "学生上学时必须穿校服。",
+        "options": [
+            "Học sinh phải mặc đồng phúc khi đến trường.",
+            "Học sinh phải mạc đồng phục khi đến trường.",
+            "Học sinh phai mặc đồng phục khi đến trường.",
+            "Học sinh phải mặc đồng phục khi đến trường."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 35.103667,
+        "end": 36.623667,
+        "correctAnswer": "【Tôi】【tự】【học】【tiếng Việt】【ở】【nhà】.",
+        "translation": "我在家自学越南语。",
+        "options": [
+            "Tôi tự học tiếng Việt ở nà.",
+            "Tôi tự hộc tiếng Việt ở nhà.",
+            "Tôi tự học tiếng Viet ở nhà.",
+            "Tôi tự học tiếng Việt ở nhà."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 37.223667,
+        "end": 38.893667,
+        "correctAnswer": "【Cô】【ấy】【tự】【nấu】【ăn】【mỗi ngày】.",
+        "translation": "她每天自己做饭。",
+        "options": [
+            "Cô ấy tự nấu ăn mỏi ngày.",
+            "Cô ấy tự nấu ăn mỗi ngài.",
+            "Cô ấy tự náu ăn mỗi ngày.",
+            "Cô ấy tự nấu ăn mỗi ngày."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 39.413667,
+        "end": 40.983667,
+        "correctAnswer": "【Em bé】【tự】【mặc】【quần áo】.",
+        "translation": "小宝宝自己穿衣服。",
+        "options": [
+            "Em bé tự mặc quẩn áo.",
+            "Em bé tự mạc quần áo.",
+            "Em bé tư mặc quần áo.",
+            "Em bé tự mặc quần áo."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 41.513667,
+        "end": 43.063667,
+        "correctAnswer": "【Chúng tôi】【tự】【sửa】【máy tính】.",
+        "translation": "我们自己修电脑。",
+        "options": [
+            "Chúng tôi tự sửa may tính.",
+            "Chúng tôi tư sửa máy tính.",
+            "Chúng tôi tự sữa máy tính.",
+            "Chúng tôi tự sửa máy tính."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 43.653667,
+        "end": 44.633667,
+        "correctAnswer": "【Tôi】【tự】【làm】【bài tập】.",
+        "translation": "我自己做作业。",
+        "options": [
+            "Tôi tự làm bày tập.",
+            "Tôi tư làm bài tập.",
+            "Tôi tự làm bài tạp.",
+            "Tôi tự làm bài tập."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 45.213667,
+        "end": 46.893667,
+        "correctAnswer": "【Nó】【tự】【quyết định】【tương lai】【của】【mình】.",
+        "translation": "他自己决定自己的未来。",
+        "options": [
+            "Nó tự quyết định tương lai của mih.",
+            "Nó tư quyết định tương lai của mình.",
+            "Nó tự quyêt định tương lai của mình.",
+            "Nó tự quyết định tương lai của mình."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 47.553667,
+        "end": 49.013667,
+        "correctAnswer": "【Em】【tự】【chuẩn bị】【hành lý】.",
+        "translation": "我自己准备行李。",
+        "options": [
+            "Em tự chuẩn bị hằng lý.",
+            "Em tự chuẩn bị hành lỷ.",
+            "Em tư chuẩn bị hành lý.",
+            "Em tự chuẩn bị hành lý."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 49.543667,
+        "end": 50.953667,
+        "correctAnswer": "【Họ】【tự】【tìm】【đường】【đến】【khách sạn】.",
+        "translation": "他们自己找路到宾馆。",
+        "options": [
+            "Họ tự tìm đường đến khắc sạn.",
+            "Họ tư tìm đường đến khách sạn.",
+            "Họ tự tìm đường đén khách sạn.",
+            "Họ tự tìm đường đến khách sạn."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 51.673667,
+        "end": 52.903667,
+        "correctAnswer": "【Tôi】【tự】【gọi】【món ăn】.",
+        "translation": "我自己点菜。",
+        "options": [
+            "Tôi tự gọi mốn ăn.",
+            "Tôi tự gỏi món ăn.",
+            "Tôi tư gọi món ăn.",
+            "Tôi tự gọi món ăn."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 53.473667,
+        "end": 55.503667,
+        "correctAnswer": "【Bạn】【ấy】【tự】【học】【chơi】【đàn piano】.",
+        "translation": "他自己学弹钢琴。",
+        "options": [
+            "Bạn ấy tự học chơi đàn piana.",
+            "Bạn ấy tư học chơi đàn piano.",
+            "Bạn ấy tự học chươi đàn piano.",
+            "Bạn ấy tự học chơi đàn piano."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 56.143667,
+        "end": 57.853667,
+        "correctAnswer": "【Chúng ta】【phải】【tự】【lo】【cho】【bản thân】.",
+        "translation": "我们必须自己照顾自己。",
+        "options": [
+            "Chúng ta phải tự lo cho bãn thân.",
+            "Chúng ta phải tư lo cho bản thân.",
+            "Chúng ta phai tự lo cho bản thân.",
+            "Chúng ta phải tự lo cho bản thân."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 58.463667,
+        "end": 60.263667,
+        "correctAnswer": "【Con mèo】【tự】【mở】【cửa】【ra】【ngoài】.",
+        "translation": "猫自己开门出去了。",
+        "options": [
+            "Con mèo tự mở cửa ra ngoải.",
+            "Con mèo tư mở cửa ra ngoài.",
+            "Con mèo tự mỡ cửa ra ngoài.",
+            "Con mèo tự mở cửa ra ngoài."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 60.773667,
+        "end": 62.093667,
+        "correctAnswer": "【Tôi】【tự】【lên】【kế hoạch】【du lịch】.",
+        "translation": "我自己制定旅游计划。",
+        "options": [
+            "Tôi tự lên kế hoach du lịch.",
+            "Tôi tư lên kế hoạch du lịch.",
+            "Tôi tự lên kế hoạch du lịc.",
+            "Tôi tự lên kế hoạch du lịch."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 62.803667,
+        "end": 64.063667,
+        "correctAnswer": "【Họ】【tự】【tìm】【việc】【làm】.",
+        "translation": "他们自己找工作。",
+        "options": [
+            "Họ tự tìm việc lam.",
+            "Họ tư tìm việc làm.",
+            "Họ tự tìm việt làm.",
+            "Họ tự tìm việc làm."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 64.563667,
+        "end": 66.183667,
+        "correctAnswer": "【Tôi】【tự】【rửa】【bát】【sau】【bữa ăn】.",
+        "translation": "我自己洗碗吃完饭后。",
+        "options": [
+            "Tôi tư rửa bát sau bữa ăn.",
+            "Tôi tự rữa bát sau bữa ăn.",
+            "Tôi tự rửa bát sau bửa ăn.",
+            "Tôi tự rửa bát sau bữa ăn."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 66.733667,
+        "end": 68.373667,
+        "correctAnswer": "【Cô】【ấy】【tự】【nấu】【lấy】【bữa tối】.",
+        "translation": "她自己做晚饭。",
+        "options": [
+            "Cô ấy tự náu lấy bữa tối.",
+            "Cô ấy tự nấu lấy bửa tối.",
+            "Cô ấy tư nấu lấy bữa tối.",
+            "Cô ấy tự nấu lấy bữa tối."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 69.073667,
+        "end": 71.013667,
+        "correctAnswer": "【Anh】【ấy】【tự】【dọn】【lấy】【căn】【phòng】【của】【mình】.",
+        "translation": "他自己打扫自己的房间。",
+        "options": [
+            "Anh ấy tự dọn lấy căn phòng cũa mình.",
+            "Anh ấy tư dọn lấy căn phòng của mình.",
+            "Anh ấy tự dọn lấy can phòng của mình.",
+            "Anh ấy tự dọn lấy căn phòng của mình."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 71.633667,
+        "end": 73.273667,
+        "correctAnswer": "【Tôi】【tự】【mua】【lấy】【vé】【tàu】.",
+        "translation": "我自己买火车票。",
+        "options": [
+            "Tôi tư mua lấy vé tàu.",
+            "Tôi tự muá lấy vé tàu.",
+            "Tôi tự mua lấy vế tàu.",
+            "Tôi tự mua lấy vé tàu."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 73.933667,
+        "end": 75.393667,
+        "correctAnswer": "【Cô】【ấy】【tự】【đóng】【lấy】【kệ sách】.",
+        "translation": "她自己组装书架。",
+        "options": [
+            "Cô ấy tự dong lấy kệ sách.",
+            "Cô ấy tư đóng lấy kệ sách.",
+            "Cô ấy tự đóng lấy kệ sác.",
+            "Cô ấy tự đóng lấy kệ sách."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 76.133667,
+        "end": 78.023667,
+        "correctAnswer": "【Chúng】【tôi】【tự】【giặt】【lấy】【quần áo】.",
+        "translation": "我们自己洗衣服。",
+        "options": [
+            "Chúng tôi tự giặt lấy quẩn áo.",
+            "Chúng tôi tư giặt lấy quần áo.",
+            "Chúng tôi tự giặt lấy quần ảo.",
+            "Chúng tôi tự giặt lấy quần áo."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 78.603667,
+        "end": 80.463667,
+        "correctAnswer": "【Anh】【ta】【tự】【thiết kế】【lấy】【ngôi nhà】.",
+        "translation": "他自己设计了房子。",
+        "options": [
+            "Anh ta tự thiết kế lấy ngôi hà.",
+            "Anh ta tự thiết kê lấy ngôi nhà.",
+            "Anh ta tư thiết kế lấy ngôi nhà.",
+            "Anh ta tự thiết kế lấy ngôi nhà."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 81.173667,
+        "end": 82.803667,
+        "correctAnswer": "【Họ】【tự】【xây】【lấy】【căn】【nhà】【nhỏ】.",
+        "translation": "他们自己建了一座小房子。",
+        "options": [
+            "Họ tự xây lấy căn nha nhỏ.",
+            "Họ tư xây lấy căn nhà nhỏ.",
+            "Họ tự xây lấy căn nhà nhở.",
+            "Họ tự xây lấy căn nhà nhỏ."
+        ]
+    },
+    {
+        "audioFile": "audio.mp3",
+        "start": 83.553667,
+        "end": 85.373667,
+        "correctAnswer": "【Tôi】【tự】【pha】【lấy】【cà phê】【mỗi sáng】.",
+        "translation": "我每天早上自己冲咖啡。",
+        "options": [
+            "Tôi tư pha lấy cà phê mỗi sáng.",
+            "Tôi tự pha lấy cà phê mỏi sáng.",
+            "Tôi tự pha lấy cà phe mỗi sáng.",
+            "Tôi tự pha lấy cà phê mỗi sáng."
+        ]
+    }
+];
+
+        let currentIndex = 0;
+        let isFreeMode = true;
+        let autoContinue = false;
+        let showTranslation = true;
+        let correctCount = 0;
+        let userAnswers = [];
+        let selectedWords = [];
+        let isChecking = false;
+        let isAudioPlaying = false;
+
+        const audio = document.getElementById('mainAudio');
+        const correctAudio = document.getElementById('correctAudio');
+        const wrongAudio = document.getElementById('wrongAudio');
+        const indicator = document.getElementById('indicator');
+        const indicator2 = document.getElementById('indicator2');
+        const optionsPool = document.getElementById('optionsPool');
+        const sentenceNumber = document.getElementById('sentenceNumber');
+        const scoreDisplay = document.getElementById('score');
+        const resultsDisplay = document.getElementById('results');
+
+        function init() {
+            userAnswers = new Array(sentences.length).fill(null);
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            sentenceNumber.value = currentIndex + 1;
+            const s = sentences[currentIndex];
+            
+            if (showTranslation) {
+                indicator.innerHTML = `<div style="color:#63a0d8;font-size:0.6em;">${s.translation}</div>`;
+            } else {
+                indicator.innerHTML = '';
+            }
+
+            const words = s.correctAnswer.match(/【(.*?)】/g).map(t => t.slice(1,-1));
+            const shuffled = shuffleArray(words);
+
+            optionsPool.innerHTML = '';
+            indicator2.innerHTML = '';
+            indicator2.className = '';
+            selectedWords = [];
+            isChecking = false;
+
+            shuffled.forEach(word => {
+                const btn = document.createElement('div');
+                btn.className = 'word-btn';
+                btn.textContent = word;
+                btn.onclick = () => selectWord(word, btn);
+                optionsPool.appendChild(btn);
+            });
+
+            document.getElementById('prevBtn').classList.toggle('disabled', !isFreeMode && currentIndex === 0);
+        }
+
+        function selectWord(word, btn) {
+            if (btn.classList.contains('used')) {
+                const idx = selectedWords.indexOf(word);
+                if (idx > -1) {
+                    selectedWords.splice(idx, 1);
+                    btn.classList.remove('used');
+                    renderAnswerArea();
+                }
+                return;
+            }
+
+            selectedWords.push(word);
+            btn.classList.add('used');
+            renderAnswerArea();
+
+            indicator2.classList.remove('correct', 'wrong');
+            
+            if (selectedWords.length === getCorrectWords().length && !isChecking) {
+                isChecking = true;
+                setTimeout(checkAnswer, 400);
+            }
+        }
+
+        function renderAnswerArea() {
+            indicator2.innerHTML = '';
+            selectedWords.forEach((word, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'word-btn word-btn-in-answer';
+                btn.textContent = word;
+                btn.onclick = () => {
+                    selectedWords.splice(i, 1);
+                    renderAnswerArea();
+                    Array.from(optionsPool.children).find(b => b.textContent === word)?.classList.remove('used');
+                    isChecking = false;
+                    indicator2.classList.remove('correct', 'wrong');
+                };
+                indicator2.appendChild(btn);
+            });
+        }
+
+        function getCorrectWords() {
+            return sentences[currentIndex].correctAnswer.match(/【(.*?)】/g).map(t => t.slice(1,-1));
+        }
+
+        function getCorrectAnswerWithSpaces() {
+            const words = getCorrectWords();
+            return words.join(' ');
+        }
+
+        function checkAnswer() {
+            const userStr = selectedWords.join('');
+            const correctStr = getCorrectWords().join('');
+            const isCorrect = userStr === correctStr;
+
+            if (!isFreeMode && userAnswers[currentIndex] === null) {
+                userAnswers[currentIndex] = selectedWords.join(' ');
+                if (isCorrect) correctCount++;
+                updateScore();
+            }
+
+            if (isCorrect) {
+                indicator2.classList.add('correct');
+                indicator2.classList.remove('wrong');
+                correctAudio.play();
+                playOriginalSentenceExactly();
+            } else {
+                indicator2.classList.add('wrong');
+                wrongAudio.play();
+                
+                // Trong chế độ 作业模式, phát âm thanh ngay cả khi sai
+                if (!isFreeMode) {
+                    playOriginalSentenceExactly();
+                }
+            }
+
+            const delay = 1200;
+            
+            const moveToNextSentence = () => {
+                if (isFreeMode) {
+                    if (autoContinue && isCorrect) {
+                        nextSentence();
+                    }
+                } else {
+                    if (currentIndex < sentences.length - 1) {
+                        currentIndex++;
+                        updateDisplay();
+                    } else {
+                        showFinalResults();
+                    }
+                }
+            };
+            
+            setTimeout(() => {
+                if (!isAudioPlaying) {
+                    moveToNextSentence();
+                } else {
+                    const checkAudioEnd = setInterval(() => {
+                        if (!isAudioPlaying) {
+                            clearInterval(checkAudioEnd);
+                            moveToNextSentence();
+                        }
+                    }, 100);
+                }
+            }, delay);
+        }
+
+        function playOriginalSentenceExactly() {
+            const s = sentences[currentIndex];
+            audio.src = s.audioFile;
+            audio.currentTime = s.start;
+            isAudioPlaying = true;
+            audio.play();
+
+            const stopAtEnd = () => {
+                if (audio.currentTime >= s.end) {
+                    audio.pause();
+                    isAudioPlaying = false;
+                    audio.removeEventListener('timeupdate', stopAtEnd);
+                }
+            };
+            audio.addEventListener('timeupdate', stopAtEnd);
+            
+            audio.addEventListener('ended', () => {
+                isAudioPlaying = false;
+            });
+        }
+
+        document.getElementById('replayBtn').onclick = playOriginalSentenceExactly;
+
+        function showFinalResults() {
+            let text = `练习完成！\n正确：${correctCount}/${sentences.length}（${(correctCount/sentences.length*100).toFixed(1)}%）\n\n`;
+            
+            let hasWrong = false;
+            let wrongQuestionsText = "错题回顾：\n";
+            
+            for (let i = 0; i < sentences.length; i++) {
+                const correctWords = getCorrectWordsFromSentence(sentences[i]);
+                const correctAnswerWithSpaces = correctWords.join(' ');
+                
+                if (userAnswers[i] && userAnswers[i] !== correctAnswerWithSpaces) {
+                    hasWrong = true;
+                    wrongQuestionsText += `${i+1}. ${sentences[i].translation}\n   你的答案: ${userAnswers[i]}\n   正确答案: ${correctAnswerWithSpaces}\n\n`;
+                }
+            }
+            
+            if (hasWrong) {
+                text += wrongQuestionsText;
+            } else {
+                text += "全对！太厉害了！";
+            }
+            
+            resultsDisplay.textContent = text;
+            resultsDisplay.style.display = 'block';
+            scoreDisplay.style.display = 'none';
+        }
+
+        function getCorrectWordsFromSentence(sentence) {
+            return sentence.correctAnswer.match(/【(.*?)】/g).map(t => t.slice(1,-1));
+        }
+
+        function updateScore() {
+            scoreDisplay.textContent = `${correctCount}/${sentences.length}`;
+        }
+
+        function nextSentence() {
+            if (currentIndex < sentences.length - 1) {
+                currentIndex++;
+                updateDisplay();
+            } else if (isFreeMode) {
+                currentIndex = 0;
+                updateDisplay();
+            }
+        }
+
+        function prevSentence() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateDisplay();
+            } else if (isFreeMode) {
+                currentIndex = sentences.length - 1;
+                updateDisplay();
+            }
+        }
+
+        function shuffleArray(a) {
+            const arr = [...a];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        document.getElementById('freeModeBtn').onclick = () => {
+            isFreeMode = true;
+            document.getElementById('freeModeBtn').classList.add('active-mode');
+            document.getElementById('testModeBtn').classList.remove('active-mode');
+            scoreDisplay.style.display = 'none';
+            resultsDisplay.style.display = 'none';
+            updateDisplay();
+        };
+
+        document.getElementById('testModeBtn').onclick = () => {
+            isFreeMode = false;
+            document.getElementById('testModeBtn').classList.add('active-mode');
+            document.getElementById('freeModeBtn').classList.remove('active-mode');
+            scoreDisplay.style.display = 'block';
+            resultsDisplay.style.display = 'none';
+            currentIndex = 0;
+            correctCount = 0;
+            userAnswers = new Array(sentences.length).fill(null);
+            updateDisplay();
+        };
+
+        document.getElementById('prevBtn').onclick = () => {
+            if (isFreeMode) {
+                prevSentence();
+            } else if (currentIndex > 0) {
+                currentIndex--;
+                updateDisplay();
+            }
+        };
+        
+        document.getElementById('nextBtn').onclick = () => {
+            if (isFreeMode) {
+                nextSentence();
+            } else if (currentIndex < sentences.length - 1) {
+                currentIndex++;
+                updateDisplay();
+            }
+        };
+
+        document.getElementById('autoContinueBtn').onclick = () => {
+            autoContinue = !autoContinue;
+            document.getElementById('autoContinueBtn').classList.toggle('active-mode', autoContinue);
+        };
+
+        document.getElementById('showHideBtn').onclick = () => {
+            showTranslation = !showTranslation;
+            document.getElementById('showHideBtn').classList.toggle('active-mode', showTranslation);
+            updateDisplay();
+        };
+
+        sentenceNumber.onchange = () => {
+            if (isFreeMode) {
+                const n = parseInt(sentenceNumber.value) - 1;
+                if (n >= 0 && n < sentences.length) { 
+                    currentIndex = n; 
+                    updateDisplay(); 
+                }
+            }
+        };
+
+        init();
+    </script>
+</body>
+</html>
